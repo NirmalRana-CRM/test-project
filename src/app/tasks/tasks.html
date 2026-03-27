@@ -1,13 +1,18 @@
+@if(isAddingTask){
+   <app-new-task [userId]="userId" (cancel)="isAddingTask=false" (add)="onAddClickTask($event)"></app-new-task>
+}
+
 <section id="tasks">
   <h2>{{ title }}</h2>
   <menu>
-    <button>Add Task</button>
+    <button (click)="onAddTask()">Add Task</button>
   </menu>
   <ul>
     @for (task of SelectedUserTasks; track task.id) {
       <li>
-        <app-task [task]="task"></app-task>
+        <app-task (complete)="onTaskComplete($event)" [task]="task"></app-task>
       </li>
     }
   </ul>
 </section>
+
